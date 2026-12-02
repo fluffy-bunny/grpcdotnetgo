@@ -6,7 +6,6 @@ go 1.27
 
 require (
 	github.com/ReneKroon/ttlcache/v2 v2.11.0
-	github.com/bamzi/jobrunner v1.0.0
 	github.com/cheekybits/genny v1.0.0
 	github.com/coreos/go-oidc/v3 v3.17.0
 	github.com/fatih/structs v1.1.0
