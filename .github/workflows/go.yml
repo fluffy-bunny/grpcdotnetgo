@@ -45,6 +45,9 @@ jobs:
         uses: mathieudutour/github-tag-action@v6.2
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # A pull request only computes the version for the build: tagging it would release
+          # unmerged code, and a pull request from a fork has a read-only token.
+          dry_run: ${{ github.event_name == 'pull_request' }}
 
   framework:
     runs-on: ubuntu-latest
@@ -134,6 +137,7 @@ jobs:
 
   release:
     needs: [pre_flight, framework]
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
 
     steps:
